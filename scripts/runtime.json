@@ -1,0 +1,61 @@
+{
+  "go": {
+    "url": "https://dl.google.com/go/go1.27.5.linux-amd64.tar.gz",
+    "size": 70771336,
+    "sha256": "174b28eaedab04ef98bf14ee72d24122d14f66fcde618c76028b61d9f88fff91"
+  },
+  "binaries": {
+    "age-keygen": "c9ec2d5d34c924ee9644b76e15482720a3576fc0357dbe7e64e63d40543a14da",
+    "age": "d419ca8d252aeda56418357bdedf4e7748b26123beb88eeeb71360baaf700868"
+  },
+  "debian": {
+    "libc-bin": {
+      "version": "2.41-12+deb13u6",
+      "size": 640492,
+      "url": "https://deb.debian.org/debian-security/pool/updates/main/g/glibc/libc-bin_2.41-12+deb13u6_amd64.deb",
+      "sha256": "dd40c7d860e114b554160c0c2834b91dd2d8f01d0ed20c7c429621aee15dd3b0"
+    },
+    "libc6": {
+      "version": "2.41-12+deb13u6",
+      "size": 2852508,
+      "url": "https://deb.debian.org/debian-security/pool/updates/main/g/glibc/libc6_2.41-12+deb13u6_amd64.deb",
+      "sha256": "e9bb3497fa0def62266ef6300d07ce830ef52d52922352723417d3719ef87f0e"
+    },
+    "libzstd1": {
+      "version": "1.5.7+dfsg-1+deb13u1",
+      "size": 304140,
+      "url": "https://deb.debian.org/debian-security/pool/updates/main/libz/libzstd/libzstd1_1.5.7+dfsg-1+deb13u1_amd64.deb",
+      "sha256": "23a6f8a774d5dceda5f759b4ecdcdd652dfbefbf8271912e6a7ab0ee3250dc75"
+    },
+    "libssl3t64": {
+      "version": "3.5.10-1~deb13u1",
+      "size": 2472404,
+      "url": "https://deb.debian.org/debian-security/pool/updates/main/o/openssl/libssl3t64_3.5.10-1~deb13u1_amd64.deb",
+      "sha256": "0637cf06d62cb22ef7b285b2e9b43a2ad6c27efcd6cc477e4b17115ded573031"
+    },
+    "openssl": {
+      "version": "3.5.10-1~deb13u1",
+      "size": 1524276,
+      "url": "https://deb.debian.org/debian-security/pool/updates/main/o/openssl/openssl_3.5.10-1~deb13u1_amd64.deb",
+      "sha256": "e525d011b6f9911b831260b9204e421c0fc1c3bf007b0070d4928ee7f7f4b890"
+    },
+    "openssl-provider-legacy": {
+      "version": "3.5.10-1~deb13u1",
+      "size": 325656,
+      "url": "https://deb.debian.org/debian-security/pool/updates/main/o/openssl/openssl-provider-legacy_3.5.10-1~deb13u1_amd64.deb",
+      "sha256": "15c713d20c7a6793d71cd1fc701410d4dd263ca4dd993361387dce1d48bb0bda"
+    },
+    "login.defs": {
+      "version": "1:4.17.5-0+deb13u1",
+      "size": 186252,
+      "url": "https://deb.debian.org/debian-security/pool/updates/main/s/shadow/login.defs_4.17.5-0+deb13u1_all.deb",
+      "sha256": "3fb067d6e9491eb88024ed12f2356394c1ae60e6da50291830ec9bccb28bd798"
+    },
+    "passwd": {
+      "version": "1:4.17.5-0+deb13u1",
+      "size": 1227048,
+      "url": "https://deb.debian.org/debian-security/pool/updates/main/s/shadow/passwd_4.17.5-0+deb13u1_amd64.deb",
+      "sha256": "35deae8ce611c865bc9fc88120d9e4eaa93e001324a1db8403adfec280ce693b"
+    }
+  }
+}

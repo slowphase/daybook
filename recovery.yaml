@@ -1,0 +1,11 @@
+services:
+  backup:
+    environment:
+      RECOVERY_IDENTITY_FILE: /recovery/identity
+    volumes:
+      - type: bind
+        source: /run/daybook-offline
+        target: /recovery
+        read_only: true
+        bind:
+          create_host_path: false

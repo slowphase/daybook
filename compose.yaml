@@ -1,0 +1,52 @@
+name: daybook
+x-runtime: &runtime
+  image: daybook:1.0.0
+  pull_policy: never
+  platform: linux/amd64
+  user: "10001:10001"
+  read_only: true
+  network_mode: none
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  cpus: 1.0
+  mem_limit: 2g
+  memswap_limit: 2g
+  pids_limit: 512
+  tmpfs: ["/tmp:rw,nosuid,nodev,noexec,size=32m,mode=1777"]
+  logging: {driver: "none"}
+  restart: "no"
+  environment: &env
+    APP_ENV: prod
+    DATA_ROOT: /state
+    PYTHONPATH: /app
+    PUBLIC_ORIGIN: ${PUBLIC_ORIGIN:?set HTTPS origin}
+  volumes:
+    - ${DAYBOOK_HOME:?set data path}/state:/state
+services:
+  app:
+    <<: *runtime
+    restart: unless-stopped
+    entrypoint: ["python","-m","uvicorn"]
+    command: ["api.main:factory","--factory","--uds","/run/daybook/application.sock","--ssl-keyfile","/tls/origin.key","--ssl-certfile","/tls/origin.pem","--no-proxy-headers","--no-access-log","--log-config","/logging.json","--workers","1"]
+    volumes:
+      - ${DAYBOOK_HOME}/state:/state
+      - ${DAYBOOK_HOME}/socket:/run/daybook
+      - ${DAYBOOK_HOME}/tls:/tls:ro
+      - ./docs/restricted-logging.json:/logging.json:ro
+  operator:
+    <<: *runtime
+    profiles: [offline]
+  backup:
+    <<: *runtime
+    profiles: [offline]
+    environment:
+      <<: *env
+      ARCHIVE_ROOT: /archives
+      CATALOG_ROOT: /catalog
+      BACKUP_RECIPIENTS_FILE: /auth/recipients
+      BACKUP_MAC_SECRET_FILE: /auth/mac
+    volumes:
+      - ${DAYBOOK_HOME}/state:/state
+      - ${DAYBOOK_HOME}/archives:/archives
+      - ${DAYBOOK_HOME}/catalog:/catalog
+      - ${DAYBOOK_HOME}/auth:/auth:ro

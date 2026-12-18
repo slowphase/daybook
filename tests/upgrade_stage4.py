@@ -1,0 +1,126 @@
+"""Run in an activated Stage 4 environment with the accepted Stage 3 F1 ZIP."""
+import hashlib
+import json
+import os
+from pathlib import Path
+import secrets
+import subprocess
+import sys
+import tempfile
+import zipfile
+
+BASELINE="6c6f86f89460ea79b84423261e00ac30639234c23a58b59ff2869e37f174ae9e"
+ROOT=Path(__file__).resolve().parents[1]
+
+
+def extract(archive,folder):
+    fingerprint=hashlib.sha256()
+    with zipfile.ZipFile(archive) as source:
+        for path in sorted(source.namelist()):
+            if path.endswith("/") or not path.startswith("daybook/"):continue
+            name=path[len("daybook/"):]
+            if not (name.startswith(("api/","migrations/")) or name=="requirements.lock"):continue
+            assert ".." not in Path(name).parts and not Path(name).is_absolute()
+            data=source.read(path)
+            fingerprint.update(name.encode()+b"\0"+hashlib.sha256(data).digest())
+            file=folder/name
+            file.parent.mkdir(exist_ok=True,parents=True)
+            file.write_bytes(data)
+    assert fingerprint.hexdigest()==BASELINE
+    assert (folder/"requirements.lock").read_bytes()==(ROOT/"requirements.lock").read_bytes()
+
+
+def step(root,phase):
+    from api.auth import csrf
+    from api.recovery import Maintenance
+    from api.store import HEAD,Problem,db,revision,sql,check
+    head="w4" if phase in ("populate","rollback") else "w5"
+    assert HEAD["workspace"]==head
+    pw=(root/"password").read_text()
+    a=Maintenance(root/"data","dev",root/"archives",root/"catalog",root/"pub",root/"mac",root/"key")
+    if phase=="populate":
+        a.init()
+        a.provision("operator",pw,"admin")
+        admin=a.login("operator",pw)
+        access=(admin,csrf(admin))
+        a.provision("fixture",pw,access=access)
+        a.manage(access,a.provision("former",pw,access=access),"archived")
+        t=a.login("fixture",pw)
+        a.profile(t,csrf(t),dict(theme="Lavender",mode="system",revision=0))
+        from api import studio
+        sample=dict(name="Fiction",year="7",subject="Science",status="Active",colour="#abcdef",rooms=["Lab"])
+        state=a.teaching(t,csrf(t),True,lambda w,u:studio.execute(w,studio.Command(op="class",revision=0,data=sample),t))
+        (root/"course").write_text(state["changed"])
+        def run(op,data,ticket=""):
+            cmd=studio.Command(op=op,data=data,revision=state["revision"],confirm=ticket)
+            return a.teaching(t,csrf(t),True,lambda w,u:studio.execute(w,cmd,t))
+        day="2040-01-02"
+        state=run("calendar",dict(years=[dict(name="Future",days=[0],start=day,end="2040-02-01",
+            anchor=day,length=1,terms=[dict(name="One",start=day,end="2040-02-01")],
+            periods=[dict(name="One",kind="Lesson",start="08:00",end="09:00")],exceptions=[])]))
+        y=state["calendar"]["years"][0]
+        data=dict(year=y["id"],slots=[dict(cycle=1,weekday=0,period=y["periods"][0]["id"],
+            kind="Class",course=state["classes"][0]["id"],room=state["rooms"][0]["id"])])
+        state=run("timetable",data,run("timetable",data)["review"]["ticket"])
+        (root/"event").write_text(run("agenda",dict(day=day))["entries"][0]["id"])
+        (root/"backup").write_text(a.backup())
+    elif phase=="rollback":
+        a.restore((root/"backup").read_text())
+    else:
+        if phase=="upgrade":
+            try:a.verify()
+            except Problem:pass
+            else:raise AssertionError("Mixed revision admitted")
+        a.upgrade()
+    a.verify()
+    with a.identity() as c:
+        rows=sql(c,"SELECT owner,store,state FROM registry JOIN users ON owner=id ORDER BY owner").all()
+        assert len(rows)==3 and sum(r.state=="archived" for r in rows)==1
+        if phase!="populate":assert sql(c,"SELECT count(*) FROM sessions").scalar()==0
+        for owner,store,state in rows:
+            with db(a.workspace(store),write=False) as w:
+                check(w)
+                assert revision(w)==head and sql(w,"SELECT owner FROM preferences").scalar_one()==owner
+    state=json.dumps([list(r) for r in rows])
+    if phase=="populate":(root/"expected").write_text(state)
+    else:assert state==(root/"expected").read_text()
+    account=a.profile(a.login("fixture",pw))
+    assert (account["theme"],account["mode"],account["revision"])==("Lavender","system",1)
+    from api import studio
+    token=a.login("fixture",pw)
+    snapshot=a.teaching(token,csrf(token),False,lambda w,u:studio.snapshot(w))
+    assert snapshot["classes"][0]["id"]==(root/"course").read_text()
+    assert snapshot["links"][0]["course"]==snapshot["classes"][0]["id"]
+    assert snapshot["templates"]
+    day="2040-01-02"
+    def request(op,**extra):
+        cmd=studio.Command(op=op,data=dict(day=day,**extra),revision=snapshot["revision"])
+        return a.teaching(token,csrf(token),op=="write",lambda w,u:studio.execute(w,cmd,token))
+    eid=(root/"event").read_text()
+    assert request("agenda")["entries"][0]["id"]==eid
+    if head=="w5":
+        if phase=="repeat":
+            result=request("plan")
+        else:
+            assert request("plan")["plan"]["notes"]==[]
+            result=request("write",edits=[dict(kind="lesson",target=eid,body="Fieldwork")])
+        note,=result["plan"]["notes"]
+        assert note["occurrence"]==eid and note["body"]=="Fieldwork"
+    print(phase,head,"PASS · 3 matching stores, integrity, bindings and preferences",flush=True)
+
+
+if __name__=="__main__":
+    if not __debug__:raise SystemExit("Assertions required")
+    os.umask(0o077)
+    with tempfile.TemporaryDirectory() as temp:
+        root=Path(temp).resolve()
+        extract(sys.argv[1],root/"baseline")
+        (root/"password").write_text(secrets.token_urlsafe(28))
+        subprocess.run(["age-keygen","-o",root/"key"],capture_output=True,check=True)
+        (root/"pub").write_bytes(subprocess.check_output(["age-keygen","-y",root/"key"]))
+        (root/"mac").write_bytes(secrets.token_bytes(32))
+        for phase in ("populate","upgrade","rollback","retry","repeat"):
+            folder=root/"baseline" if phase in ("populate","rollback") else ROOT
+            subprocess.run([sys.executable,"-I","-B","-c",
+                "import sys,runpy,pathlib;sys.path.insert(0,sys.argv[1]);runpy.run_path(sys.argv[2])['step'](pathlib.Path(sys.argv[3]),sys.argv[4])",
+                str(folder),str(Path(__file__).resolve()),str(root),phase],cwd=folder,check=True)

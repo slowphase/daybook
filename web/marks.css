@@ -1,0 +1,60 @@
+.content:has(.marks){max-width:none;padding-inline:clamp(16px,3vw,54px)}
+.marks{min-width:0;--rule:color-mix(in srgb,var(--line) 70%,var(--muted))}
+.bookhead{margin:8px 0 22px}
+.bookhead>div:first-child small{font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);font-weight:650;margin-bottom:6px}
+.marks .actions{gap:7px}
+.marks button{font-size:.87rem;min-width:44px}
+.marks button svg{width:17px}
+.bookfilters{display:grid;grid-template-columns:1.2fr 1fr 1fr 1.5fr;gap:14px;padding:17px 20px 20px;border-radius:14px;border:1px solid var(--line);background:var(--surface)}
+.bookfilters label{min-width:0;font-size:.8rem;color:var(--secondary)}
+.bookfilters select{color:var(--text);font-weight:550;text-overflow:ellipsis}
+.booktools{margin:18px 0 8px}
+.marksbar{margin:5px 0}
+.marksbar .inline{font-size:.83rem}
+.celltools{padding:6px 0 10px}
+.celltools small{margin-right:auto}
+.gradegrid{border:1px solid var(--rule);border-radius:12px;overflow:auto;max-height:61dvh;scroll-padding:105px 0 12px 190px;isolation:isolate;background:var(--surface)}
+.gradegrid table{border-spacing:0;min-width:100%;font-size:.91rem}
+.gradegrid th,.gradegrid td{padding:0;border-right:1px solid var(--line);border-bottom:1px solid var(--line);min-width:132px;text-align:center}
+.gradegrid th{background:var(--surface);font-weight:600}
+.gradegrid thead{position:sticky;top:0;z-index:3}
+.gradegrid thead th{border-bottom-color:var(--rule)}
+.gradegrid .studentname{position:sticky;left:0;min-width:182px;max-width:205px;text-align:left;padding:6px 14px;border-right:2px solid var(--rule);z-index:2}
+.gradegrid thead .studentname{background:var(--surface);padding:0}
+.gradegrid .studentname small{font-size:.72rem;margin-top:1px}
+.studio .marks .gradegrid thead button:not(.primary){margin:0;justify-content:center;width:100%;border:0;background:transparent;border-radius:0;font-size:.81rem}
+.studio .marks .gradegrid thead .studentname button{justify-content:flex-start;padding-left:14px;font-size:.89rem}
+.gradegrid .grouphead{background:color-mix(in srgb,var(--accent) 16%,var(--surface));color:var(--ink);height:44px;border-right:2px solid var(--rule)}
+.studio .marks .gradegrid .grouphead button:not(.primary){font-size:.91rem}
+.gradegrid td{background:var(--bg);height:50px}
+.gradegrid tbody tr:nth-child(even) td{background:color-mix(in srgb,var(--surface) 60%,var(--bg))}
+.gradegrid tr:focus-within .studentname{box-shadow:inset 4px 0 var(--ink)}
+.gradegrid input{display:block;width:100%;min-width:95px;margin:0;border:2px solid transparent;background:transparent;text-align:center;border-radius:5px;font-size:1rem;padding:9px 6px;font-variant-numeric:tabular-nums}
+.gradegrid :is(input,button):focus-visible{outline-offset:-3px}
+.gradegrid .missing input{min-height:44px;font-size:.78rem;padding:0}
+.gradegrid .missing small{justify-content:center;margin-bottom:3px}
+.gradegrid td.low{box-shadow:inset 0 -3px #d68b43;font-weight:700}
+.gradegrid td.low input{font-weight:700;text-decoration:underline}
+.gradegrid td>span{display:inline-block;max-width:260px;padding:7px;white-space:pre-wrap;overflow-wrap:anywhere}
+.gradegrid summary{cursor:pointer;padding:12px 8px;min-height:44px}
+.gradegrid details small{padding:6px 8px;text-align:left}
+.bookhint{margin:12px 0}
+.marks .basis,.marks .columns{padding:14px 18px;margin-top:14px}
+.basis p{margin:6px 0}
+.columns .row{padding:6px 0;border-bottom:1px solid var(--line)}
+.marks .sheet{width:min(580px,95vw);overflow-wrap:anywhere}
+.fieldedit{background:var(--bg);padding:12px;display:grid;gap:8px}
+.fieldedit .actions{margin-top:0}
+.gradeform{gap:15px}
+.gradeform .inline input{margin:0}
+.gradeform .pair{gap:10px}
+.gradeform label{min-width:0}
+.marks .sheet input{scroll-margin-block:100px 32dvh}
+@media(max-width:960px){
+ .bookfilters{grid-template-columns:1fr 1fr;gap:10px;padding:12px}
+ .booktools .actions{flex-wrap:wrap}
+ .gradegrid .studentname{min-width:152px;max-width:165px}
+ .gradegrid{scroll-padding-left:160px}
+ .gradegrid td,.gradegrid th{min-width:114px}
+ .marks .actions button{padding:8px}
+}

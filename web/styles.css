@@ -1,0 +1,121 @@
+*{box-sizing:border-box}
+.login a{color:var(--ink);font-size:.85rem;text-align:center;padding:12px}
+:root{--sun:#ffe4ac;--pine:color-mix(in srgb,var(--bg) 70%,#082722);--water:color-mix(in srgb,var(--accent) 36%,var(--bg));--ridge:color-mix(in srgb,var(--accent) 32%,#0e3738);--secondary:color-mix(in srgb,var(--muted) 55%,var(--text));--highlight:color-mix(in srgb,var(--accent) 15%,var(--surface));--ink:color-mix(in srgb,var(--accent) 55%,var(--text));font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:var(--bg);color:var(--text);font-variant-numeric:tabular-nums}
+:root[data-mode=light]{--pine:color-mix(in srgb,var(--accent) 55%,#133834);--sun:#fff2be}
+body,h1,h2,h3,p{margin:0}
+body{padding:env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left)}
+h1,h2,h3,.logo{letter-spacing:-.04em;line-height:1.18}
+h1{font-size:1.85rem}h2{font-size:1.24rem}h3{font-size:1.02rem}
+p,small{color:var(--secondary)}small{display:flex;align-items:center;gap:6px;font-size:.86rem}
+button,input,select{min-height:44px;border:1px solid transparent;border-radius:9px;font:inherit;color:inherit;background:none;padding:9px 12px}
+input,select{width:100%;background:var(--bg);border-color:var(--muted);margin-top:7px;font-size:16px}
+input{padding:12px}
+label,button{font-weight:550;font-size:.94rem}
+button,.row,.brand,.person,header,footer,.actions,.tabs,.modes{display:flex;align-items:center;gap:10px}
+button{cursor:pointer;justify-content:center}
+button:hover{background:var(--highlight);border-color:var(--accent)}
+button:disabled{opacity:.74;cursor:wait}
+:focus-visible,input[type=date]:focus{outline:3px solid var(--ink);outline-offset:2px}
+button svg,footer svg,.icon svg,.empty>svg{width:20px;height:20px;stroke-width:1.8;flex:none}
+button.primary{background:var(--ink);color:var(--bg);padding:13px 20px}
+.primary:hover{background:var(--text)}
+button[aria-pressed=true],button[aria-current=page]{background:var(--highlight);color:var(--text);border-color:var(--accent)}
+section,.tile{border-radius:12px;background:var(--surface);border:1px solid var(--line);padding:clamp(18px,3vw,32px)}
+form{display:grid;gap:19px;max-width:510px;margin-top:24px}
+.password{position:relative}
+.password input{padding-right:56px}
+.peek{position:absolute;bottom:3px;right:3px;color:var(--secondary)}
+[role=alert]{padding:12px;border:1px solid var(--accent);border-radius:8px;color:var(--text)}
+.logo{font-size:1.72rem;letter-spacing:-.066em}.logo span{color:var(--ink)}
+.login{min-height:100svh;display:grid;place-items:center;padding:24px 16px;background:radial-gradient(ellipse at 50% 0%,var(--highlight),transparent 70%)}
+.login section{width:min(100%,436px);overflow:hidden;padding:0;box-shadow:0 25px 70px #0002}
+.scene{position:relative;isolation:isolate;overflow:hidden}
+.view{position:absolute;right:0;bottom:0;height:100%;width:100%;z-index:-1}
+.login .scene{height:165px;padding:40px 32px}.scene p{font-size:.95rem;margin-top:6px;color:var(--text)}
+.login .logo{font-size:2.12rem}
+.login form{margin:0;padding:28px 32px 32px}
+.login form small{justify-content:center;text-align:center;font-size:.8rem}
+.layout{display:grid;grid-template-columns:242px minmax(0,1fr)}
+aside{position:sticky;top:0;height:100dvh;padding:24px 16px;background:var(--surface);border-right:1px solid var(--line);display:flex;flex-direction:column;gap:32px}
+.brand,header,.person,.row{justify-content:space-between}.brand{padding-left:12px}
+.brand button{color:var(--secondary)}nav{display:grid;gap:6px;overflow:auto}
+nav button{justify-content:flex-start;gap:14px;padding:13px;color:var(--secondary)}
+nav button[aria-current]{border-color:transparent;color:var(--text)}nav button[aria-current] svg{color:var(--ink)}
+footer{margin-top:auto;border-top:1px solid var(--line);padding:20px 12px 4px;overflow-wrap:anywhere;font-weight:600}
+footer span{min-width:0}footer small{font-size:.8rem;font-weight:400}
+.content{padding:20px clamp(20px,4vw,64px) 48px;width:100%;max-width:1290px;margin:0 auto}
+header{margin-bottom:24px}header strong{font-size:1.14rem;letter-spacing:-.03em}header button{color:var(--secondary)}
+.hero{height:clamp(190px,22vw,270px);display:flex;align-items:center}
+.hero .view{width:min(100%,680px)}
+.hero small{text-transform:uppercase;letter-spacing:.16em;color:var(--ink);font-weight:650;font-size:.76rem}
+.hero h1{margin:10px 0 0;letter-spacing:-.055em;font-size:clamp(2.25rem,4.4vw,4rem)}
+.hero p{font-size:1.1rem}.content>h2{margin:32px 0 16px}
+.tiles,.themes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:14px}
+.tile{text-align:left;padding:20px;justify-content:start;gap:14px;flex-wrap:wrap}
+.tile>svg,.themes button>svg{margin-left:auto;color:var(--ink)}
+.tile small{font-weight:400;margin-top:4px}
+.icon{background:var(--highlight);color:var(--ink);width:44px;height:44px;display:grid;place-items:center;border-radius:10px}
+.empty{display:grid;gap:10px;justify-items:center;text-align:center;margin-top:24px;padding:48px 18px}
+.empty .icon{margin-bottom:6px}
+.tabs,.modes,.person,.actions,.row{flex-wrap:wrap}
+.tabs{margin-bottom:20px}.modes{margin:24px 0 32px}.modes button{flex:1;text-transform:capitalize}
+.modes button,.themes button,.row button,.person button{border-color:var(--line);background:var(--bg)}
+.themes{margin-top:16px}.themes button{padding:20px;justify-content:start}
+.swatch{display:flex;align-items:center;padding-right:4px}
+.swatch i{background:var(--bg);width:22px;height:22px;border:2px solid var(--text);border-radius:50%}
+.swatch i+i{margin-left:-8px;background:var(--line)}.swatch i:last-child{background:var(--accent)}
+.person{border-top:1px solid var(--line);margin-top:20px;padding-top:20px;overflow-wrap:anywhere}
+.person>div{min-width:0}.actions button{font-size:.85rem}
+@media(min-width:1001px){.rail{grid-template-columns:82px minmax(0,1fr)}.rail aside span,.rail .logo{display:none}.rail .brand{padding:0}}
+@media(max-width:1000px) and (min-width:681px){.layout{grid-template-columns:82px minmax(0,1fr)}aside span,.logo:not(.login .logo),.brand button{display:none}.brand{display:none}aside{padding-top:28px}}
+@media(max-width:680px){
+.layout{display:block}.brand,footer{display:none}
+aside{position:fixed;z-index:3;top:auto;bottom:0;left:0;right:0;height:auto;padding:6px 4px calc(env(safe-area-inset-bottom) + 6px);border:0;border-top:1px solid var(--line)}
+nav{grid-template-columns:repeat(6,1fr);gap:0;overflow:visible}nav button{justify-content:center;padding:10px 0;min-width:0}nav span{display:none}
+.content{padding:12px 16px calc(92px + env(safe-area-inset-bottom))}header{margin-bottom:12px}
+.hero{height:180px}.hero .view{width:100%;opacity:.65}
+.hero>div{padding:10px;border-radius:12px;background:color-mix(in srgb,var(--surface) 85%,transparent)}
+.hero h1{font-size:1.85rem}.hero p{font-size:.94rem}
+.tabs,.modes{gap:4px}.tabs button,.modes button{font-size:.87rem;padding:10px 7px}
+.login form{padding:24px}.login .scene{padding-left:24px}.person .actions{gap:4px}.actions button{padding:8px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* Graphite Teal retains the saved Graphite identity. */
+@media screen {
+  :root[data-theme="Graphite"] {
+    --ink:var(--accent);
+    --highlight:var(--selected);
+  }
+  :root[data-theme="Graphite"] aside {background:var(--sidebar)}
+  :root[data-theme="Graphite"] nav button[aria-current] {
+    color:var(--accent);
+    background:var(--selected);
+    box-shadow:inset 3px 0 var(--accent);
+    font-weight:650;
+  }
+  :root[data-theme="Graphite"] :is(.logo span,.panel .fold,.paneldate small,.taskline input:checked+span,
+      .weekview .title small,.daytitle strong,main h2,main h3,.bookhead small) {color:var(--accent)}
+  :root[data-theme="Graphite"] :is(.tabs,.themes,.modes) button[aria-pressed=true],
+  :root[data-theme="Graphite"] .weekview .toolbar .inline select,
+  :root[data-theme="Graphite"] .studio .weekpages h2 button[aria-current=date],
+  :root[data-theme="Graphite"] .daytitle[aria-current=date] {
+    background:var(--selected);
+    border-color:var(--accent);
+    color:var(--accent);
+  }
+  :root[data-theme="Graphite"] .daytitle[aria-current=date] {box-shadow:inset 0 -3px var(--accent)}
+  :root[data-theme="Graphite"] .weekpages .daypage:not(:has([aria-current=date])) {border-top-color:var(--line)}
+  :root[data-theme="Graphite"] .weekpages h2 button:not([aria-current]) {color:var(--text)}
+  :root[data-theme="Graphite"] .studio .planning .dates button[aria-pressed=true],
+  :root[data-theme="Graphite"] button.primary:not(:hover) {background:var(--accent);color:var(--bg)}
+  :root[data-theme="Graphite"][data-mode="light"] :is(button.primary:not(:hover),.studio .planning .dates button[aria-pressed=true]) {color:white}
+  :root[data-theme="Graphite"] :is(input,textarea,select):focus {outline:2px solid var(--accent)}
+  :root[data-theme="Graphite"] .marks {--rule:color-mix(in srgb,var(--line) 84%,var(--muted))}
+  :root[data-theme="Graphite"] .gradegrid tbody td {border-color:color-mix(in srgb,var(--line) 68%,var(--bg))}
+  :root[data-theme="Graphite"] .gradegrid th.grouphead {background:var(--selected);color:var(--accent)}
+  :root[data-theme="Graphite"] .studio .marks .gradegrid .grouphead button {background:transparent}
+  :root[data-theme="Graphite"] .gradegrid input::selection {background:var(--accent);color:var(--bg)}
+  :root[data-theme="Graphite"] .gradegrid tbody tr td:focus-within {background:var(--selected)}
+  :root[data-theme="Graphite"] .gradegrid input:focus {outline-offset:-2px}
+}

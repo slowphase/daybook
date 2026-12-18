@@ -1,0 +1,90 @@
+"""Run in an activated Stage 2 environment with a baseline git archive or F1 ZIP."""
+import hashlib
+import json
+import os
+from pathlib import Path
+import secrets
+import subprocess
+import sys
+import tempfile
+import zipfile
+
+BASELINE="bbe959423a46300c9d19f4dadd1c5803170eff3463ae7830e781a520cf8052c1"
+ROOT=Path(__file__).resolve().parents[1]
+
+
+def extract(archive,folder):
+    fingerprint=hashlib.sha256()
+    with zipfile.ZipFile(archive) as source:
+        for path in sorted(source.namelist()):
+            if path.endswith("/") or not path.startswith("daybook/"):continue
+            name=path[len("daybook/"):]
+            if not (name.startswith(("api/","migrations/")) or name=="requirements.lock"):continue
+            assert ".." not in Path(name).parts and not Path(name).is_absolute()
+            data=source.read(path)
+            fingerprint.update(name.encode()+b"\0"+hashlib.sha256(data).digest())
+            file=folder/name
+            file.parent.mkdir(exist_ok=True,parents=True)
+            file.write_bytes(data)
+    assert fingerprint.hexdigest()==BASELINE
+    assert (folder/"requirements.lock").read_bytes()==(ROOT/"requirements.lock").read_bytes()
+
+
+def step(root,phase):
+    from api.auth import csrf
+    from api.recovery import Maintenance
+    from api.store import HEAD,Problem,db,revision,sql,check
+    head="w2" if phase in ("populate","rollback") else "w3"
+    assert HEAD["workspace"]==head
+    pw=(root/"password").read_text()
+    a=Maintenance(root/"data","dev",root/"archives",root/"catalog",root/"pub",root/"mac",root/"key")
+    if phase=="populate":
+        a.init()
+        a.provision("operator",pw,"admin")
+        admin=a.login("operator",pw)
+        access=(admin,csrf(admin))
+        a.provision("fixture",pw,access=access)
+        a.manage(access,a.provision("former",pw,access=access),"archived")
+        t=a.login("fixture",pw)
+        a.profile(t,csrf(t),dict(theme="Lavender",mode="system",revision=0))
+        (root/"backup").write_text(a.backup())
+    elif phase=="rollback":
+        a.restore((root/"backup").read_text())
+    else:
+        if phase=="upgrade":
+            try:a.verify()
+            except Problem:pass
+            else:raise AssertionError("Mixed revision admitted")
+        a.upgrade()
+    a.verify()
+    with a.identity() as c:
+        rows=sql(c,"SELECT owner,store,state FROM registry JOIN users ON owner=id ORDER BY owner").all()
+        assert len(rows)==3 and sum(r.state=="archived" for r in rows)==1
+        if phase!="populate":assert sql(c,"SELECT count(*) FROM sessions").scalar()==0
+        for owner,store,state in rows:
+            with db(a.workspace(store),write=False) as w:
+                check(w)
+                assert revision(w)==head and sql(w,"SELECT owner FROM preferences").scalar_one()==owner
+    state=json.dumps([list(r) for r in rows])
+    if phase=="populate":(root/"expected").write_text(state)
+    else:assert state==(root/"expected").read_text()
+    account=a.profile(a.login("fixture",pw))
+    assert (account["theme"],account["mode"],account["revision"])==("Lavender","system",1)
+    print(phase,head,"PASS · 3 matching stores, integrity, bindings and preferences",flush=True)
+
+
+if __name__=="__main__":
+    if not __debug__:raise SystemExit("Assertions required")
+    os.umask(0o077)
+    with tempfile.TemporaryDirectory() as temp:
+        root=Path(temp).resolve()
+        extract(sys.argv[1],root/"baseline")
+        (root/"password").write_text(secrets.token_urlsafe(28))
+        subprocess.run(["age-keygen","-o",root/"key"],capture_output=True,check=True)
+        (root/"pub").write_bytes(subprocess.check_output(["age-keygen","-y",root/"key"]))
+        (root/"mac").write_bytes(secrets.token_bytes(32))
+        for phase in ("populate","upgrade","rollback","retry","repeat"):
+            folder=root/"baseline" if phase in ("populate","rollback") else ROOT
+            subprocess.run([sys.executable,"-I","-B","-c",
+                "import sys,runpy,pathlib;sys.path.insert(0,sys.argv[1]);runpy.run_path(sys.argv[2])['step'](pathlib.Path(sys.argv[3]),sys.argv[4])",
+                str(folder),str(Path(__file__).resolve()),str(root),phase],cwd=folder,check=True)

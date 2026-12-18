@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "disable_existing_loggers": true,
+  "handlers": {"discard": {"class": "logging.NullHandler"}},
+  "root": {"level": "WARNING", "handlers": ["discard"]},
+  "loggers": {
+    "uvicorn": {"handlers": ["discard"], "propagate": false},
+    "uvicorn.access": {"handlers": ["discard"], "propagate": false},
+    "uvicorn.error": {"handlers": ["discard"], "propagate": false}
+  }
+}

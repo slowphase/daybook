@@ -1,0 +1,44 @@
+.weekview{min-width:0;display:grid;grid-template-columns:minmax(0,1fr)}
+.weekview h1,.daily h3{margin-top:6px}
+.weekview .title{margin-bottom:0}
+.weekview .toolbar select{width:auto;margin:0}
+.weekview .toolbar>small{margin-left:auto}
+.weekgrid{display:grid;gap:10px;overflow:auto;max-height:max(62dvh,calc(100dvh - 294px));scroll-padding-top:86px;padding:4px;scrollbar-color:var(--muted) transparent}
+.daytitle{position:sticky;top:0;z-index:1;padding:12px 8px;background:var(--bg);border-bottom:1px solid var(--line)}
+.daytitle small{font-size:.78rem}
+.studio .weekgrid .lesson{display:flex;flex-direction:column;text-align:left;align-items:flex-start;justify-content:center;gap:5px;width:100%;min-height:93px;border-radius:10px;margin:7px 0;padding:9px;border:1px solid var(--line);background:var(--surface);font-weight:450}
+.studio fieldset .weekview .weekgrid .lesson.filled,.studio fieldset .daily button.event.event{background:color-mix(in srgb,var(--tone,color-mix(in srgb,var(--subject) 35%,var(--surface))) 56%,#081318);border-left:4px solid var(--subject)}
+:root[data-mode=light] .studio .weekgrid .lesson.filled,:root[data-mode=light] .studio .daily button.event{background:color-mix(in srgb,var(--subject) 45%,white);color:#102025}
+.weekgrid .lesson small,.event small{color:inherit;font-size:.78rem;font-weight:450}
+.weekgrid .lesson strong{font-size:1.02rem;letter-spacing:-.02em}
+.studio .weekgrid button.lesson:hover{border-color:var(--text)}
+.studio .weekgrid .vacant{border-style:dashed;color:var(--secondary);background:none}
+.weekgrid .vacant strong{font-weight:450;font-size:.9rem}
+.recess{min-height:48px;padding:2px 10px;font-size:.88rem;color:var(--secondary)}
+.hint{font-size:.86rem;margin:16px 0}.transfer{background:var(--highlight);padding:12px;border-radius:12px}
+.sheet{width:min(470px,95vw);max-height:90dvh;padding:24px;border:1px solid var(--line);border-radius:14px;color:var(--text);background:var(--surface);box-shadow:0 16px 60px #0004}
+.sheet::backdrop{background:#020f147a}
+.sheet p,.sheet h3,.sheet .actions,.daily .actions{margin-top:14px}
+.sheet .fields label{flex:1}
+.diff{max-height:45dvh;overflow:auto;margin:16px 0}
+.diff>div{padding:10px 0;border-top:1px solid var(--line)}
+.daily{margin-top:22px}.daily>p{margin:6px 0 16px}
+.daily .event{display:flex;width:100%;align-items:center;justify-content:flex-start;gap:12px;padding:14px;margin-bottom:8px;text-align:left;border-radius:10px;font-size:.95rem;flex-wrap:wrap}
+.event span{font-weight:450;min-width:109px}.event small{margin-left:auto}.event.live{outline:2px solid var(--ink)}
+@media print{
+ @page{size:landscape;margin:9mm}
+ .layout:has(.weekview){display:block}
+ .layout:has(.weekview) :is(aside,header,.feedback,.toolbar,.actions,.hint,.transfer,dialog){display:none!important}
+ .layout:has(.weekview) .content{max-width:none;padding:0}
+ :root:has(.weekview),.weekview *{background:white!important;color:black!important;box-shadow:none!important}
+ .weekgrid{max-height:none;overflow:visible;grid-auto-columns:1fr;grid-template-columns:none!important;grid-auto-flow:column;gap:5px}
+ .weekgrid .daytitle{position:static;padding:4px}
+ .studio .weekgrid .lesson,.weekgrid .recess{min-height:0;gap:1px;padding:5px;margin:4px 0;break-inside:avoid;border-color:#bbb}
+ .weekgrid .lesson small,.weekgrid small,.weekgrid .recess{font-size:8pt}
+ .weekgrid .lesson strong,.weekgrid strong{font-size:10pt}
+ .weekview h1{font-size:16pt}
+}
+
+.studio .weekview button{transition:none}
+.studio .weekview .toolbar .inline{margin-left:0}
+.studio .weekview .weekgrid button.lesson.filled:hover{outline:1px solid var(--text)}
