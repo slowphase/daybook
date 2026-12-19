@@ -1,0 +1,6 @@
+<!-- Lucide panels-top-left | lucide-react 1.91.0 | ISC and Feather MIT notices in docs/evidence/lucide-react-1.91.0-LICENSE.txt -->
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="88" viewBox="0 0 24 66" fill="none" stroke="#15968e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+  <rect width="18" height="18" x="3" y="3" rx="2"/>
+  <path d="M3 9h18"/>
+  <path d="M9 21V9"/>
+</svg>

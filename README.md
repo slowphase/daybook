@@ -1,4 +1,4 @@
-![daybook. — Your teaching day, organised.](docs/assets/daybook-hero.png)
+![daybook. — Your teaching day, organised.](docs/assets/daybook-hero.webp)
 
 <p align="center">
   <a href="https://github.com/slowphase/daybook/releases/latest"><img alt="Release v1.0.0" src="docs/assets/release.svg"></a>
@@ -11,49 +11,101 @@
 
 [Download the latest release](https://github.com/slowphase/daybook/releases/latest) · [Install Daybook](INSTALL.md) · [Back up and restore](BACKUP.md)
 
-## Your teaching day, organised.
+## Features
 
-Planner opens on today’s date. Write lesson notes directly into the day, tick off completed lessons and switch to Week to see what’s coming up. Weekly tasks and a scratchpad sit alongside your lessons. Unfinished tasks roll forward, and you can open the same panel from Timetable.
+<p>
+  <picture><img src="docs/assets/features/planner.svg" alt="" width="32" height="88" align="left"></picture>
+  <strong>Lesson planner</strong><br>
+  Daily and weekly views, dated lesson notes, recurring lessons, weekly tasks and scratchpad.
+</p>
 
-![Planner in Graphite Teal dark mode showing Monday’s lessons, weekly tasks and scratchpad](docs/assets/planner.png)
+---
 
-## From the timetable to the classroom
+<p>
+  <picture><img src="docs/assets/features/timetable.svg" alt="" width="32" height="88" align="left"></picture>
+  <strong>Timetable</strong><br>
+  Configurable teaching cycles, bell times, academic calendars, class colours and lesson rescheduling.
+</p>
 
-### Timetable
+---
 
-Set a one-week, A/B or longer teaching cycle. Choose a starting date, adjust for holidays and use different bell times on short days. Move a single lesson to another room without changing every week’s timetable. Its notes stay with it.
+<p>
+  <picture><img src="docs/assets/features/markbook.svg" alt="" width="32" height="88" align="left"></picture>
+  <strong>Markbook</strong><br>
+  Grouped assessment columns, numerical and symbolic results, reporting snapshots and CSV/XLSX exports.
+</p>
 
-[![Week A timetable with colour-coded classes, rooms, breaks, duties and a shorter Wednesday](docs/assets/timetable.png)](docs/assets/timetable.png)
+---
 
-### Classes and seating plans
+<p>
+  <picture><img src="docs/assets/features/seating.svg" alt="" width="32" height="88" align="left"></picture>
+  <strong>Seating plans</strong><br>
+  Custom room layouts, drag-and-drop student placement, locked seats, randomisation and printable plans.
+</p>
 
-Add students individually or preview a CSV roster before importing. Record when a student joins, leaves or returns to a class. Enrolment changes preserve earlier marks and class history.
+---
 
-Build a room layout once and reuse it across classes. Keep several named plans for each class and room, with one active plan at a time. Lock placements, shuffle the remaining students and open a view-only plan while teaching.
+<p>
+  <picture><img src="docs/assets/features/classes.svg" alt="" width="32" height="88" align="left"></picture>
+  <strong>Class management</strong><br>
+  Student rosters, enrolment changes and linked teaching records.
+</p>
 
-[![A fictional science class in teaching view with 20 students seated in Lab 1](docs/assets/seating.png)](docs/assets/seating.png)
+---
 
-### Markbooks and reporting
+<p>
+  <picture><img src="docs/assets/features/rollover.svg" alt="" width="32" height="88" align="left"></picture>
+  <strong>Academic year rollover</strong><br>
+  Start a fresh academic year, selectively reuse existing structures and retain historical records.
+</p>
 
-Track a quiz in one column or group a practical’s score, criterion, percentage, grade and feedback under one heading. A genuine zero stays distinct from a blank, absence, exemption or not-applicable result.
+---
 
-Choose how assessments and terms contribute to a report. Save a snapshot to keep the calculation, original result and any manual grade override together, even when marks change later. Export term markbooks and combined reports as CSV or XLSX.
+<p>
+  <picture><img src="docs/assets/features/personalisation.svg" alt="" width="32" height="88" align="left"></picture>
+  <strong>Personalisation</strong><br>
+  Six colour schemes, light and dark modes, independent class colours and tablet-friendly layouts.
+</p>
 
-[![Populated 8A Science markbook with grouped Field study columns and scores for other assessments](docs/assets/markbook.png)](docs/assets/markbook.png)
+---
 
-### Appearance and smaller screens
+<p>
+  <picture><img src="docs/assets/features/hosting.svg" alt="" width="32" height="88" align="left"></picture>
+  <strong>Self-hosted by design</strong><br>
+  Separate teaching workspaces, account management, encrypted backups and recovery.
+</p>
 
-Graphite Teal dark is the default. Choose from six colour schemes and use light, dark or system appearance. Your class colours stay independent of the theme.
+<br clear="left">
 
-| Lagoon in light mode | Compact Week view |
-|:---:|:---:|
-| [![Day planner and weekly panel in Lagoon light mode](docs/assets/light.png)](docs/assets/light.png) | [<img src="docs/assets/tablet-week.png" alt="Week view in a portrait tablet-sized browser viewport" width="200">](docs/assets/tablet-week.png) |
+## Screenshots
 
-All screenshots use fictional teaching data. The tablet image shows a browser viewport. Physical iPad, Home Screen, Apple Pencil and classroom workflow checks are deferred to January 2027.
+All examples use fictional teaching data. Select any screenshot to open it at full resolution.
 
-### A new academic year
+**Planner · Graphite Teal dark** — Open today’s lessons alongside your weekly tasks and scratchpad. Unfinished tasks roll forward, and the same panel is available in Timetable.
 
-Start fresh or select structures to reuse, such as bell schedules, room layouts, classes and assessment templates. Preview the changes before creating the year. Previous years remain accessible, and marks, lesson notes, reporting results and seating assignments stay in their original year.
+[![Monday’s lesson notes, weekly tasks and scratchpad in the default Graphite Teal theme](docs/assets/planner.png)](docs/assets/planner.png)
+
+**Timetable · Week A** — Set a one-week, A/B or longer cycle with different bell times for short days. Reschedule a single lesson without changing the weekly pattern or losing its notes.
+
+[![Five teaching days with colour-coded classes, rooms, breaks and a shorter Wednesday](docs/assets/timetable.png)](docs/assets/timetable.png)
+
+**Markbook · 8A Science** — Keep a practical’s score, grade and feedback together. A snapshot preserves the calculation and any grade override even if marks change later.
+
+[![Field study assessment with grouped score, criterion, percentage, grade and comment columns](docs/assets/markbook.png)](docs/assets/markbook.png)
+
+**Seating plans · Teaching view** — Reuse a room layout across classes and switch between saved plans. Each class and room has its own active plan.
+
+[![Twenty fictional students seated in Lab 1 in view-only teaching mode](docs/assets/seating.png)](docs/assets/seating.png)
+
+**Planner · Lagoon light** — Choose a light or dark appearance, or follow your system setting. Class colours stay independent of the theme.
+
+[![The same Monday lesson notes and weekly panel in Lagoon light mode](docs/assets/light.png)](docs/assets/light.png)
+
+**Week view · Compact tablet viewport** — Compare dated lesson notes across the week. This image shows a browser viewport. Physical iPad, Home Screen, Apple Pencil and classroom workflow checks are deferred to January 2027.
+
+<p align="center">
+  <a href="docs/assets/tablet-week.png"><img src="docs/assets/tablet-week.png" width="440" alt="Monday and Tuesday lesson cards side by side in a portrait tablet-sized browser"></a>
+</p>
 
 ## Your server, your data
 
@@ -70,18 +122,14 @@ No paid subscription or particular cloud provider is required. Daybook needs a c
 3. **[Set up recovery](BACKUP.md).** Prepare the age encryption keys and separate authentication key, schedule backups and test an isolated restore. Review the [security guidance](SECURITY.md) before adding records.
 4. **Set up your teaching workspace.** Create a teacher account in Settings, sign in and enter your terms, cycle anchor and bell times. Try one class with fictional students first.
 
+Preview a CSV roster before importing it. When students join, leave or return, their earlier marks and enrolments stay on record. At year end, preview what to reuse, such as bell schedules and assessment templates. Marks, lesson notes, reporting results and seating assignments stay in their original year.
+
 For ongoing operation, see [maintenance, upgrades and rollback](INSTALL.md#maintenance), [recovery procedures](BACKUP.md) and the [release notes](RELEASE.md).
 
-**Spreadsheet compatibility.** Native Excel checks cover the en-AU locale. Other locales remain unverified. Import CSV identifiers as text to preserve leading zeroes. Daybook refuses XLSX exports that would lose required numeric precision.
-
-## Contributors
-
-<a href="https://github.com/slowphase"><img src="https://avatars.githubusercontent.com/u/209427747?s=128" alt="slowphase on GitHub" width="64" height="64"></a>
-
-**[@slowphase](https://github.com/slowphase)** created and maintains Daybook and is responsible for the concept, product design, specification, testing and project oversight.
+**Spreadsheet compatibility.** Daybook distinguishes zero from a blank, absence, exemption or not-applicable result. Native Excel checks cover the en-AU locale. Other locales remain unverified. Import CSV identifiers as text to preserve leading zeroes. Daybook refuses XLSX exports that would lose required numeric precision.
 
 To help with Daybook, read the [contribution guide](CONTRIBUTING.md). Please use fictional examples in reports and follow the [private reporting guidance](SECURITY.md) for security issues.
 
 ## Licence
 
-Daybook is released under the [MIT licence](LICENSE). See [third-party licences and attributions](THIRD_PARTY_LICENSES.md) for the libraries, icons and tools it uses.
+Daybook is released under the [MIT licence](LICENSE). See [third-party licences and attributions](THIRD_PARTY_LICENSES.md) for the libraries, icons and tools it uses. The feature icons use [Lucide artwork under the ISC and Feather MIT licences](docs/evidence/lucide-react-1.91.0-LICENSE.txt).
